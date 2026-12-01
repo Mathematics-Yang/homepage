@@ -1,11 +1,11 @@
 {
   "version": 1,
   "username": "Mathematics-Yang",
-  "generated_at": "2026-11-25T21:45:12.768436Z",
+  "generated_at": "2026-12-01T02:19:27.852862Z",
   "name": "Jianan Yang",
   "avatar_url": "https://avatars.githubusercontent.com/u/80611740?v=4",
   "total_repos": 12,
-  "total_stars": 105,
+  "total_stars": 106,
   "popular_repos": [
     {
       "name": "cs231n-documents-2025",
@@ -65,7 +65,7 @@
     {
       "name": "Deep-Learning-Advanced-Natural-Language-Processing",
       "html_url": "https://github.com/Mathematics-Yang/Deep-Learning-Advanced-Natural-Language-Processing",
-      "stargazers_count": 2,
+      "stargazers_count": 3,
       "description": "鱼书 深度学习进阶：自然语言处理（包含中文版深度学习入门Jupyter Notebook笔记）",
       "language": "Jupyter Notebook",
       "pushed_at": "2025-10-06T08:08:38Z",
