@@ -7,7 +7,7 @@
   },
   "headers": [
     {
-      "source": "/(styles.css|icons.css|avatar.webp|background.webp)",
+      "source": "/(styles.css|homepage.js|media/.*)",
       "headers": [
         {
           "key": "Cache-Control",

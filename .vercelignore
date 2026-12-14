@@ -1,12 +1,15 @@
-# Local-only credentials and development artifacts
+# Local credentials
 github_token.txt
+.env
+.env.*
+
+# Local development, generated output and original images
+.venv/
 node_modules/
 static_build/
-.venv/
 __pycache__/
+*.pyc
 .ruff_cache/
 .tmp-*/
-
-# Keep the editable source image locally; Vercel serves the optimized WebP.
-background.jpg
-public/avatar.png
+assets/
+tests/

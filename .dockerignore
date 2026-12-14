@@ -1,47 +1,30 @@
-# 忽略虚拟环境
-.venv/
-
-# 忽略版本控制文件
+# Credentials and local development files
+github_token.txt
+.env
+.env.*
+*.env
 .git/
 .gitignore
 .python-version
-
-# 忽略构建产物
-*.pyc
-__pycache__/
-
-# 忽略IDE配置文件
+.venv/
+node_modules/
 .idea/
 .vscode/
 *.swp
 *.swo
 *~
 
-# 忽略日志文件
-*.log
-logs/
-
-# 忽略敏感信息文件
-.env
-*.env
-github_token.txt
-
-# 忽略临时文件
-*.tmp
-*.temp
-node_modules/
+# Generated output, tests and original images
 static_build/
+__pycache__/
+*.pyc
 .ruff_cache/
 .tmp-*/
-background.jpg
-public/avatar.png
-
-# 忽略Docker构建过程中不需要的文件
+*.tmp
+*.temp
+*.log
+logs/
+assets/
+tests/
 docker-compose.yml
 *.Dockerfile
-
-# 保留应用运行所需的所有文件
-# default/ 文件夹包含默认配置，需要保留
-# templates/ 文件夹包含Flask模板，需要保留
-# config.json 会在应用启动时自动创建或从默认配置复制，不需要忽略
-# public/ 中的 WebP 图片、CSS 和字体是线上资源，需要保留

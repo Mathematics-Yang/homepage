@@ -1,0 +1,213 @@
+{
+  "github_url": "https://github.com/Mathematics-Yang",
+  "dark_mode": "auto",
+  "name": "Jianan Yang",
+  "bio": "Applied Statistics at Xi'an Jiaotong University · LLM Agents & Scientific Machine Learning",
+  "theme": {
+    "primary_color": "#095e80",
+    "secondary_color": "#128577",
+    "dark_primary_color": "#82d5f0",
+    "dark_secondary_color": "#62d5c2"
+  },
+  "background": {
+    "image": "media/background.webp"
+  },
+  "contact": {
+    "email": "mailto:jiananyang@stu.xjtu.edu.cn",
+    "orcid": "https://orcid.org/0009-0005-9919-4945",
+    "cv": "",
+    "bilibili": "https://space.bilibili.com/628717280",
+    "xiaohongshu": "https://www.xiaohongshu.com/user/profile/5e894c4b0000000001004f65",
+    "google_scholar": "https://scholar.google.com/citations?user=Jh3fyXUAAAAJ&hl=zh-CN&utm_source=github&utm_medium=profile&utm_campaign=homepage",
+    "kaggle": "https://www.kaggle.com/mathematicsyang?utm_source=personal_homepage&utm_medium=referral&utm_campaign=kaggle_profile"
+  },
+  "academic_profile": {
+    "affiliation_zh": "西安交通大学",
+    "affiliation_en": "Xi'an Jiaotong University",
+    "position_zh": "应用统计硕士研究生",
+    "position_en": "M.S. student in Applied Statistics",
+    "location_zh": "中国 · 西安",
+    "location_en": "Xi'an, China",
+    "status_zh": "欢迎交流与合作",
+    "status_en": "Open to collaboration",
+    "affiliation_url": "https://www.xjtu.edu.cn/"
+  },
+  "education": [
+    {
+      "institution_zh": "西安交通大学",
+      "institution_en": "Xi'an Jiaotong University",
+      "program_zh": "应用统计 · 硕士",
+      "program_en": "Applied Statistics · M.S.",
+      "period": "2026.09 — 2029.07",
+      "logo": "xjtu",
+      "url": "https://www.xjtu.edu.cn/",
+      "expected": true
+    },
+    {
+      "institution_zh": "西安交通大学",
+      "institution_en": "Xi'an Jiaotong University",
+      "program_zh": "统计学 · 本科",
+      "program_en": "Statistics · B.S.",
+      "period": "2022.09 — 2026.07",
+      "logo": "xjtu",
+      "url": "https://www.xjtu.edu.cn/"
+    }
+  ],
+  "experience": [
+    {
+      "organization_zh": "MemTensor（记忆张量）",
+      "organization_en": "MemTensor",
+      "role_zh": "大模型部门实习生",
+      "role_en": "LLM Division Intern",
+      "period": "2026.03 — 2026.07",
+      "logo": "memtensor",
+      "url": "https://github.com/MemTensor"
+    }
+  ],
+  "selected_articles": [
+    {
+      "arxiv_id": "2608.06975",
+      "url": "https://arxiv.org/abs/2608.06975",
+      "code_url": "https://github.com/MemTensor/PHASE-Tree",
+      "title_zh": "PHASE-Tree：长程角色扮演对话中的角色状态演化建模",
+      "title_en": "PHASE-Tree: Modeling Character-State Evolution in Long-Horizon Role-Playing Dialogue",
+      "subjects": "cs.CL · cs.AI",
+      "summary_zh": "将角色身份、长期人格、会话状态与当下反应分层建模，让角色能随着故事发展更新局部状态。我们用 LongEvoRoleBench 检验这些变化能否体现在下一句对话里。",
+      "summary_en": "PHASE-Tree separates a character’s identity from traits and states that change at different rates. LongEvoRoleBench tests whether the next reply reflects those changes.",
+      "id": "phase-tree",
+      "date": "2026-08-07",
+      "authors": [
+        "Bo Tang",
+        "Jianan Yang",
+        "Junyi Zhu",
+        "Yiquan Wu",
+        "Rui Zhao",
+        "Zhengyu Yang",
+        "Yang Zhang",
+        "Feiyu Xiong",
+        "Zhiyu Li",
+        "Jiajun Shen"
+      ],
+      "figure": "phase-tree",
+      "figure_zh": "PHASE-Tree 的四层角色状态树，从稳定的身份到逐轮变化的即时状态。",
+      "figure_en": "The four layers of PHASE-Tree, from fixed identity to turn-by-turn state.",
+      "dataset_url": "https://huggingface.co/datasets/IAAR-Shanghai/LongEvoRoleBench"
+    },
+    {
+      "arxiv_id": "2605.19263",
+      "url": "https://arxiv.org/abs/2605.19263",
+      "code_url": "https://github.com/Mathematics-Yang/CGMPINN",
+      "title_zh": "从简单到复杂：基于高斯混合模型的课程引导物理信息神经网络",
+      "title_en": "From Simple to Complex: Curriculum-Guided Physics-Informed Neural Networks via Gaussian Mixture Models",
+      "subjects": "cs.LG · math.NA",
+      "summary_zh": "用高斯混合模型对偏微分方程的残差进行分组，估计不同区域的学习难度。训练时，网络先关注容易拟合的区域，再逐步转向更困难的区域。",
+      "summary_en": "CGMPINN groups differential equation residuals with a Gaussian mixture model. The network learns the easier regions first, then shifts its attention to harder ones.",
+      "id": "cgmpinn",
+      "date": "2026-05-19",
+      "authors": [
+        "Jianan Yang",
+        "Yiran Wang",
+        "Shuai Li",
+        "Fujun Cao",
+        "Xuefei Yan",
+        "Junmin Liu"
+      ],
+      "figure": "cgmpinn",
+      "figure_zh": "CGMPINN 通过高斯混合模型估计残差分布，动态调整训练权重。",
+      "figure_en": "CGMPINN fits a Gaussian mixture to equation residuals and adjusts the training weights.",
+      "tutorial_url": "https://github.com/Mathematics-Yang/PINN-from-Scratch"
+    }
+  ],
+  "updated": "2026-12-14",
+  "news": [
+    {
+      "date": "2026-09",
+      "zh": "在[西安交通大学](#experience)开始攻读应用统计硕士学位。",
+      "en": "Started my master’s in Applied Statistics at [Xi’an Jiaotong University](#experience)."
+    },
+    {
+      "date": "2026-08",
+      "zh": "发布 [PHASE-Tree](#phase-tree) 预印本，研究长程对话中角色状态的演化。",
+      "en": "Released [PHASE-Tree](#phase-tree), our preprint on how characters evolve over long conversations."
+    },
+    {
+      "date": "2026-05",
+      "zh": "发布 [CGMPINN](#cgmpinn) 预印本，探索物理信息神经网络如何由易到难地学习。",
+      "en": "Shared our [CGMPINN](#cgmpinn) preprint on teaching physics-informed networks from easy to hard."
+    },
+    {
+      "date": "2026-03",
+      "zh": "加入 [MemTensor](#experience) 大模型部门实习。",
+      "en": "Joined the LLM team at [MemTensor](#experience) as an intern."
+    }
+  ],
+  "featured_projects": [
+    "Toy-MiniMind",
+    "PINN-from-Scratch",
+    "cs329a-documents-2025",
+    "cs231n-documents-2025"
+  ],
+  "personal": {
+    "zh": "解完一道题，我总喜欢再找一种解法。有时，写满一页公式才推出来的结果，换个角度画张图就一目了然了。如果你也遇到过这样的题，欢迎写信和我分享。",
+    "en": "I like looking for a second way to solve a problem. I especially like it when a simple sketch makes a whole page of algebra suddenly clear. If you’ve come across a problem like that, I’d love to hear about it."
+  },
+  "toolkit": [
+    {
+      "zh": "数值计算与建模",
+      "en": "Modeling and computation",
+      "tools": ["Python", "MATLAB", "PyTorch", "Jupyter"]
+    },
+    {
+      "zh": "大模型训练与推理",
+      "en": "LLM training and inference",
+      "tools": ["Transformers", "PEFT", "LLaMA Factory", "verl", "vLLM"]
+    },
+    {
+      "zh": "实验与写作",
+      "en": "Experiments and writing",
+      "tools": ["Linux", "Git", "Docker", "LaTeX", "Markdown"]
+    }
+  ],
+  "project_descriptions": {
+    "cs329a-documents-2025": {
+      "zh": "斯坦福自我改进智能体课程的作业、论文与逐讲阅读清单。",
+      "en": "Assignments and a week-by-week reading guide for Stanford’s course on self-improving AI agents."
+    },
+    "CGMPINN": {
+      "zh": "CGMPINN 论文实现，包含偏微分方程训练脚本、基线方法和实验结果。",
+      "en": "Training scripts, baselines, and experimental results for our CGMPINN paper."
+    },
+    "Qwen2-Source-Code-Analysis": {
+      "zh": "结合源码梳理 Qwen2 的模型架构、注意力机制与位置编码。",
+      "en": "A walkthrough of Qwen2’s architecture, attention, and positional encoding."
+    },
+    "MiniMind-Supplementary-Explanation-Version": {
+      "zh": "为初学者整理的 MiniMind 补充说明和运行环境修正。",
+      "en": "Additional explanations and setup fixes for getting started with MiniMind."
+    },
+    "cs231n-documents-2025": {
+      "zh": "斯坦福 CS231n 2025 课程资料，包括课件、讨论内容及中英文作业。",
+      "en": "Course materials for Stanford CS231n 2025, including slides, discussions, and assignments in English and Chinese."
+    },
+    "deep-learning-from-Scratch": {
+      "zh": "用 Python 从零实现神经网络，配合《深度学习入门》梳理从数学推导到模型训练的过程。",
+      "en": "Python implementations and notes that connect the equations in Deep Learning from Scratch to working neural networks."
+    },
+    "Toy-MiniMind": {
+      "zh": "通过交互式笔记本拆解 MiniMind 的训练和推理代码，逐步理解语言模型的核心组件。",
+      "en": "Interactive notebooks that walk through how MiniMind trains a language model and generates text."
+    },
+    "PINN-from-Scratch": {
+      "zh": "从零实现物理信息神经网络，以一维热传导方程为示例。",
+      "en": "A physics-informed neural network implemented from scratch for the one-dimensional heat equation."
+    },
+    "Hsuan-Tien-Lin-s-Machine-Learning-Notes": {
+      "zh": "台湾大学林轩田老师《机器学习基石》与《机器学习技法》课程笔记。",
+      "en": "Study notes for Hsuan-Tien Lin's Machine Learning Foundations and Machine Learning Techniques courses."
+    },
+    "Deep-Learning-Advanced-Natural-Language-Processing": {
+      "zh": "《深度学习进阶：自然语言处理》中文学习笔记与 Jupyter Notebook 实践。",
+      "en": "Chinese study notes and Jupyter Notebook exercises for Deep Learning 2: Natural Language Processing."
+    }
+  }
+}

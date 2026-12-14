@@ -1,0 +1,160 @@
+{
+  "version": 3,
+  "username": "Mathematics-Yang",
+  "generated_at": "2026-12-14T14:26:49.522362Z",
+  "avatar_url": "https://avatars.githubusercontent.com/u/80611740?v=4",
+  "total_repos": 12,
+  "total_stars": 112,
+  "popular_repos": [
+    {
+      "name": "Toy-MiniMind",
+      "html_url": "https://github.com/Mathematics-Yang/Toy-MiniMind",
+      "stargazers_count": 5,
+      "description": "基于开源项目MiniMind的核心实践打造，在BreakDown-MiniMind版本基础上完成了全面的优化与重构，使用互动笔记本拆解MiniMind代码，从零开始学习大模型知识",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2026-02-12T15:21:16Z"
+    },
+    {
+      "name": "PINN-from-Scratch",
+      "html_url": "https://github.com/Mathematics-Yang/PINN-from-Scratch",
+      "stargazers_count": 9,
+      "description": "PINN入门级别代码（以一维热传导方程为例）/PINN from Scratch",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2025-12-12T11:35:11Z"
+    },
+    {
+      "name": "cs329a-documents-2025",
+      "html_url": "https://github.com/Mathematics-Yang/cs329a-documents-2025",
+      "stargazers_count": 0,
+      "description": "斯坦福 CS329A（Self-Improving AI Agents）2025 秋季课程资料：三次作业、课表论文 PDF 与阅读对照表。/ Stanford CS329A (Self-Improving AI Agents), Fall 2025: homework, lecture paper PDFs, and a reading guide.",
+      "language": "Python",
+      "pushed_at": "2026-10-23T08:10:02Z"
+    },
+    {
+      "name": "cs231n-documents-2025",
+      "html_url": "https://github.com/Mathematics-Yang/cs231n-documents-2025",
+      "stargazers_count": 58,
+      "description": "斯坦福课程 cs231n 2025 年的资料（讲座 PPT、讨论内容、英文版作业、带注释的中文版作业）/Documents for Stanford's CS231n course in 2025 (lecture PPTs, discussion contents, homework in English, and homework in Chinese with annotations)",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2026-10-23T08:12:08Z"
+    },
+    {
+      "name": "deep-learning-from-Scratch",
+      "html_url": "https://github.com/Mathematics-Yang/deep-learning-from-Scratch",
+      "stargazers_count": 28,
+      "description": "鱼书 深度学习入门：基于Python的理论与实践（包含中文版深度学习入门Jupyter Notebook笔记）",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2025-09-12T08:46:54Z"
+    },
+    {
+      "name": "Hsuan-Tien-Lin-s-Machine-Learning-Notes",
+      "html_url": "https://github.com/Mathematics-Yang/Hsuan-Tien-Lin-s-Machine-Learning-Notes",
+      "stargazers_count": 8,
+      "description": "台湾大学林轩田老师机器学习笔记（机器学习基石、机器学习技法）",
+      "language": null,
+      "pushed_at": "2025-08-21T16:04:41Z"
+    },
+    {
+      "name": "Deep-Learning-Advanced-Natural-Language-Processing",
+      "html_url": "https://github.com/Mathematics-Yang/Deep-Learning-Advanced-Natural-Language-Processing",
+      "stargazers_count": 3,
+      "description": "鱼书 深度学习进阶：自然语言处理（包含中文版深度学习入门Jupyter Notebook笔记）",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2025-10-06T08:08:38Z"
+    },
+    {
+      "name": "MiniMind-Supplementary-Explanation-Version",
+      "html_url": "https://github.com/Mathematics-Yang/MiniMind-Supplementary-Explanation-Version",
+      "stargazers_count": 1,
+      "description": "本开源项目基于官方MiniMind进行优化与补充，基于个人的实践经验，对路径依赖等问题做出了修正，希望对大模型初学者有帮助",
+      "language": "Python",
+      "pushed_at": "2026-02-13T08:34:59Z"
+    },
+    {
+      "name": "CGMPINN",
+      "html_url": "https://github.com/Mathematics-Yang/CGMPINN",
+      "stargazers_count": 0,
+      "description": "Official code for the paper \"From Simple to Complex: Curriculum-Guided Physics-Informed Neural Networks via Gaussian Mixture Models\"（本仓库为论文\"From Simple to Complex: Curriculum-Guided Physics-Informed Neural Networks via Gaussian Mixture Models\"的官方代码实现）",
+      "language": "Python",
+      "pushed_at": "2026-11-20T03:44:43Z"
+    },
+    {
+      "name": "Qwen2-Source-Code-Analysis",
+      "html_url": "https://github.com/Mathematics-Yang/Qwen2-Source-Code-Analysis",
+      "stargazers_count": 0,
+      "description": "本项目针对通义千问2（Qwen2）模型源代码开展全面、深度的剖析工作，聚焦模型核心架构设计、关键技术落地实现及训练优化全流程，重点拆解Qwen2全新引入的双块注意力机制（DCA）与YaRN位置编码扩展技术，结合代码细节与数学原理，为开发者提供清晰、可复现的技术解析参考",
+      "language": "Jupyter Notebook",
+      "pushed_at": "2026-02-20T04:45:17Z"
+    }
+  ],
+  "star_history": [
+    {
+      "month": "2025-08",
+      "stars": 1
+    },
+    {
+      "month": "2025-09",
+      "stars": 5
+    },
+    {
+      "month": "2025-10",
+      "stars": 14
+    },
+    {
+      "month": "2025-11",
+      "stars": 16
+    },
+    {
+      "month": "2025-12",
+      "stars": 18
+    },
+    {
+      "month": "2026-01",
+      "stars": 27
+    },
+    {
+      "month": "2026-02",
+      "stars": 32
+    },
+    {
+      "month": "2026-03",
+      "stars": 44
+    },
+    {
+      "month": "2026-04",
+      "stars": 57
+    },
+    {
+      "month": "2026-05",
+      "stars": 61
+    },
+    {
+      "month": "2026-06",
+      "stars": 65
+    },
+    {
+      "month": "2026-07",
+      "stars": 73
+    },
+    {
+      "month": "2026-08",
+      "stars": 76
+    },
+    {
+      "month": "2026-09",
+      "stars": 83
+    },
+    {
+      "month": "2026-10",
+      "stars": 94
+    },
+    {
+      "month": "2026-11",
+      "stars": 105
+    },
+    {
+      "month": "2026-12",
+      "stars": 112
+    }
+  ]
+}

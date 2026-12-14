@@ -1,34 +1,153 @@
-"""Refresh the public GitHub statistics snapshot used by the homepage."""
+"""Fetch public repositories and monthly stars for the homepage and offline export."""
 
 import json
 import os
-import sys
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
+import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(PROJECT_ROOT))
-
-from app import (  # noqa: E402
-    collect_github_stats,
-    config,
-    get_github_repositories,
-    make_github_request,
-    select_popular_repositories,
-)
+CONTENT_DIR = PROJECT_ROOT / "content"
+PROFILE_PATH = CONTENT_DIR / "profile.json"
+SNAPSHOT_PATH = CONTENT_DIR / "github_stats.json"
 
 
-SNAPSHOT_PATH = PROJECT_ROOT / "data" / "github_stats.json"
+def get_github_token():
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
+    if token:
+        return token
+    try:
+        return (
+            (PROJECT_ROOT / "github_token.txt")
+            .read_text(encoding="utf-8")
+            .strip()
+            .strip("\"'")
+        )
+    except FileNotFoundError:
+        return ""
+
+
+def github_pages(path, token, *, accept="application/vnd.github+json"):
+    """Follow every page. Any failed request invalidates the entire refresh."""
+    headers = {"Accept": accept, "X-GitHub-Api-Version": "2022-11-28"}
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    url = f"https://api.github.com/{path}?per_page=100"
+    with requests.Session() as session:
+        while url:
+            response = session.get(url, headers=headers, timeout=8)
+            response.raise_for_status()
+            items = response.json()
+            if not isinstance(items, list):
+                raise ValueError(f"Unexpected GitHub response for {path}")
+            yield from items
+            url = response.links.get("next", {}).get("url")
+
+
+def order_projects(repositories, featured):
+    """Keep the author's picks first, then sort by stars and recent activity."""
+    priority = {name: i for i, name in enumerate(featured)}
+    recent = sorted(
+        repositories, key=lambda repo: repo.get("pushed_at") or "", reverse=True
+    )
+    return sorted(
+        recent,
+        key=lambda repo: (
+            priority.get(repo["name"], len(priority)),
+            -repo["stargazers_count"],
+        ),
+    )
+
+
+def select_popular_repositories(username, repositories, featured, limit=12):
+    """Keep the author's picks, then fill the list with the most starred projects."""
+    candidates = [
+        repo
+        for repo in repositories
+        if not repo.get("fork")
+        and not repo.get("archived")
+        and repo["name"].lower() not in {username.lower(), "homepage"}
+    ]
+    candidates = order_projects(candidates, featured)
+    fields = (
+        "name",
+        "html_url",
+        "stargazers_count",
+        "description",
+        "language",
+        "pushed_at",
+    )
+    return [{field: repo.get(field) for field in fields} for repo in candidates[:limit]]
+
+
+def monthly_history(counts, through):
+    """Keep one entry per month, including quiet months and the current partial month."""
+    if not counts:
+        return []
+    year, month = map(int, min(counts).split("-"))
+    result = []
+    total = 0
+    while (year, month) <= (through.year, through.month):
+        key = f"{year:04d}-{month:02d}"
+        total += counts.get(key, 0)
+        result.append({"month": key, "stars": total})
+        year, month = year + month // 12, month % 12 + 1
+    return result
+
+
+def fetch_snapshot(profile):
+    username = profile["github_url"].rstrip("/").split("/")[-1]
+    if not username:
+        raise ValueError("Missing GitHub username in content/profile.json")
+    token = get_github_token()
+    repos = list(github_pages(f"users/{username}/repos", token))
+    if not repos:
+        raise ValueError("No public repositories returned by GitHub")
+
+    def star_counts(repo):
+        events = github_pages(
+            f"repos/{username}/{repo['name']}/stargazers",
+            token,
+            accept="application/vnd.github.star+json",
+        )
+        counts = Counter(
+            datetime.strptime(event["starred_at"], "%Y-%m-%dT%H:%M:%SZ").strftime(
+                "%Y-%m"
+            )
+            for event in events
+        )
+        if sum(counts.values()) != repo["stargazers_count"]:
+            raise ValueError(f"Incomplete star history for {repo['name']}")
+        return counts
+
+    counts = Counter()
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        for repo_counts in executor.map(
+            star_counts, (r for r in repos if r["stargazers_count"])
+        ):
+            counts.update(repo_counts)
+
+    now = datetime.now(timezone.utc)
+    return {
+        "version": 3,
+        "username": username,
+        "generated_at": now.isoformat().replace("+00:00", "Z"),
+        "avatar_url": repos[0]["owner"]["avatar_url"],
+        "total_repos": len(repos),
+        "total_stars": sum(counts.values()),
+        "popular_repos": select_popular_repositories(
+            username, repos, profile["featured_projects"]
+        ),
+        "star_history": monthly_history(counts, now),
+    }
 
 
 def comparable_snapshot(snapshot):
     """Return the data fields that should trigger a repository update."""
-    return {
-        key: value
-        for key, value in snapshot.items()
-        if key not in {"generated_at", "version"}
-    }
+    return {key: value for key, value in snapshot.items() if key != "generated_at"}
 
 
 def read_existing_snapshot():
@@ -49,35 +168,8 @@ def write_snapshot(snapshot):
 
 
 def main():
-    github_url = config.get("github_url", "").rstrip("/")
-    username = github_url.split("/")[-1]
-    if not username:
-        raise RuntimeError("config.json 中缺少有效的 github_url")
-
-    repositories = get_github_repositories(username)
-    if not repositories:
-        raise RuntimeError("未获取到 GitHub 仓库，保留现有统计快照")
-
-    user_response = make_github_request(f"https://api.github.com/users/{username}")
-    if user_response.status_code != 200:
-        raise RuntimeError("未获取到 GitHub 用户资料，保留现有统计快照")
-    user_data = user_response.json()
-
-    stats = collect_github_stats(username, repositories)
-    snapshot = {
-        "version": 1,
-        "username": username,
-        "generated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "name": user_data.get("name") or config.get("name") or username,
-        "avatar_url": user_data.get("avatar_url", ""),
-        "total_repos": user_data.get("public_repos", len(repositories)),
-        "total_stars": sum(
-            repository.get("stargazers_count", 0) for repository in repositories
-        ),
-        "popular_repos": select_popular_repositories(username, repositories),
-        **stats,
-    }
-
+    profile = json.loads(PROFILE_PATH.read_text(encoding="utf-8"))
+    snapshot = fetch_snapshot(profile)
     existing_snapshot = read_existing_snapshot()
     if existing_snapshot and comparable_snapshot(
         existing_snapshot

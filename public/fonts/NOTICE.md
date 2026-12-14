@@ -1,4 +1,11 @@
-# Bundled icon font subsets
+# Local typefaces
+
+The Latin variable fonts are distributed by Fontsource under the SIL Open Font License 1.1.
+
+- [Newsreader](https://fontsource.org/fonts/newsreader) is used for the name and English section headings. See [LICENSE-newsreader.txt](LICENSE-newsreader.txt).
+- [Inter](https://fontsource.org/fonts/inter) is used for body text and controls. See [LICENSE-inter.txt](LICENSE-inter.txt).
+
+## Bundled icon font subsets
 
 The WOFF2 files in this directory are modified, renamed, page-specific subsets.
 
@@ -7,5 +14,4 @@ The WOFF2 files in this directory are modified, renamed, page-specific subsets.
 
 The subsets use new primary font names so that the upstream reserved names are not used by modified versions.
 
-Sources: [Font Awesome 6.4.0](https://github.com/FortAwesome/Font-Awesome/tree/6.4.0) and [Academicons 1.9.5](https://github.com/jpswalsh/academicons/tree/v1.9.5).
-Only the glyphs mapped in `../icons.css` are included; adding another icon requires extending its font subset as well as the CSS mapping. These files were subsetted with FontTools and encoded as WOFF2.
+The site uses the brand glyphs from [Font Awesome 6.4.0](https://github.com/FortAwesome/Font-Awesome/tree/6.4.0) and the academic glyphs from [Academicons 1.9.5](https://github.com/jpswalsh/academicons/tree/v1.9.5). The fonts were subsetted with FontTools and encoded as WOFF2. The active glyph mappings are in [styles.css](../styles.css).

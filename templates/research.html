@@ -1,0 +1,43 @@
+<section class="chapter" id="research" aria-labelledby="research-title">
+  {% call heading('research', '精选研究', 'Selected Research') %}
+    {% if contact.google_scholar %}
+      <a class="inline-action" href="{{ contact.google_scholar }}">Google Scholar {{ icon('up-right') }}</a>
+    {% endif %}
+  {% endcall %}
+
+  {% for paper in config.selected_articles %}
+    <article id="{{ paper.id }}" class="paper{% if not paper.figure %} text-only{% endif %}">
+      {% if paper.figure %}
+        <a class="paper-figure" href="{{ asset('media/' ~ paper.figure ~ '.webp') }}" data-view="paper"
+           {{ label("放大研究配图", "Enlarge research figure") }}>
+          <img src="{{ asset('media/' ~ paper.figure ~ '-preview.webp') }}" alt="{{ paper.figure_en }}"
+               data-alt-en="{{ paper.figure_en }}" data-alt-zh="{{ paper.figure_zh }}"
+               width="680" height="382" decoding="async" loading="lazy">
+          <span class="zoom">{{ icon('expand') }}</span>
+        </a>
+      {% endif %}
+      <div class="paper-copy">
+        <div class="meta">
+          <span class="preprint">arXiv {{ t('预印本', 'preprint') }}</span>
+          {{ month(paper.date) }}
+        </div>
+        <h3><a href="{{ paper.url }}">{{ t(paper.title_zh, paper.title_en) }}</a></h3>
+        <p class="authors" lang="en">
+          {%- for author in paper.authors -%}
+            {%- if author == name -%}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif -%}
+            {{- ', ' if not loop.last -}}
+          {%- endfor -%}
+        </p>
+        <p class="summary">{{ t(paper.summary_zh, paper.summary_en) }}</p>
+        <div class="resources">
+          <a href="{{ paper.url }}">{{ icon('paper') }}{{ t('论文', 'Paper') }}</a>
+          {% if paper.code_url %}<a href="{{ paper.code_url }}"><i class="fa-brands fa-github" aria-hidden="true"></i>{{ t('代码', 'Code') }}</a>{% endif %}
+          {% if paper.dataset_url %}<a href="{{ paper.dataset_url }}">{{ icon('data') }}{{ t('数据集', 'Dataset') }}</a>{% endif %}
+          {% if paper.tutorial_url %}<a href="{{ paper.tutorial_url }}">{{ icon('book') }}{{ t('PINN 入门', 'PINN tutorial') }}</a>{% endif %}
+          <button class="js-only" type="button" data-copy="bibtex" aria-controls="cite-{{ paper.id }}" {{ label('复制 BibTeX 引用', 'Copy BibTeX citation') }}>{{ icon('copy') }}BibTeX</button>
+        </div>
+        <pre id="cite-{{ paper.id }}" hidden>{{ arxiv_citation(paper) }}</pre>
+      </div>
+    </article>
+  {% endfor %}
+</section>

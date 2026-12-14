@@ -1,0 +1,110 @@
+<section class="chapter" id="projects" aria-labelledby="projects-title">
+  {% call heading('projects', '开源项目', 'Open Source') %}
+    <a href="{{ config.github_url }}?tab=repositories" class="inline-action">GitHub {{ icon('up-right') }}</a>
+  {% endcall %}
+
+  {% if github_info.total_stars is number %}
+    <div id="github" class="star-panel{% if not ranked %} single{% endif %}">
+      <figure class="history">
+        <figcaption>
+          <div class="star-summary">
+            <div class="star-count">
+              {{ icon('star') }}<strong>{{ github_info.total_stars }}</strong>
+              {{ t('个 GitHub Star', 'GitHub stars') }}
+            </div>
+            {% if trend %}
+              <div class="monthly-change">
+                <span data-locale="zh">{{ month(trend.points[-1].month) }} 新增 <strong>{{ trend.delta }}</strong> 个 Star</span>
+                <span data-locale="en"><strong>{{ '%+d' | format(trend.delta) }}</strong> in {{ month(trend.points[-1].month) }}</span>
+              </div>
+            {% elif github_info.generated_at %}
+              <div class="monthly-change">{{ month(github_info.generated_at[:7]) }}</div>
+            {% endif %}
+          </div>
+          {% if trend and trend.points|length > 6 %}
+            <div class="ranges js-only" role="group" {{ label('图表时间范围', 'Chart range') }}>
+              {% for count, zh, en, full in [(6, '近半年', '6M', 'Past six months'), (12, '近一年', '1Y', 'Past year'), (0, '全部', 'All', 'All time')] if count < trend.points|length %}
+                <button type="button" data-months="{{ count }}" aria-controls="star-graph" {{ label(zh, full) }}
+                        aria-pressed="{{ 'false' if count else 'true' }}">{{ t(zh, en) }}</button>
+              {% endfor %}
+            </div>
+          {% endif %}
+        </figcaption>
+        {% if trend %}
+          {% set points = trend.points %}
+          <div class="chart">
+            <div class="axis-y" aria-hidden="true">
+              <span>{{ trend.ceiling }}</span><span>{{ trend.ceiling // 2 }}</span><span>0</span>
+            </div>
+            <div id="star-graph" role="img" {{ label('每月累计 Star 数', 'Cumulative GitHub stars by month') }}
+                 data-history='{{ points|tojson }}'>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="star-fill" x2="0" y2="1">
+                    <stop stop-color="currentColor" stop-opacity=".24"/>
+                    <stop offset="1" stop-color="currentColor" stop-opacity=".02"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 0H100 M0 50H100 M0 100H100" stroke="var(--line)" stroke-dasharray="3 4"
+                      vector-effect="non-scaling-stroke"/>
+                <polygon points="0,100 {{ trend.line }} 100,100" fill="url(#star-fill)"/>
+                <polyline points="{{ trend.line }}" fill="none" stroke="currentColor"
+                          stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </svg>
+              <span class="star-marker" style="left:100%;top:{{ points[-1].y }}%" aria-hidden="true"></span>
+              <span class="star-tip" hidden aria-hidden="true"></span>
+            </div>
+            <div class="axis-x" style="--middle:{{ points[(points|length - 1) // 2].x }}%">
+              {{ month(points[0].month) }}
+              {% if points|length > 2 %}{{ month(points[(points|length - 1) // 2].month) }}{% endif %}
+              {{ month(points[-1].month) }}
+            </div>
+          </div>
+        {% endif %}
+      </figure>
+      {% if ranked %}
+        <div class="ranked">
+          <h3>{{ t('获星最多的项目', 'Most starred projects') }}</h3>
+          <ol>
+            {% for repo in ranked %}
+              <li>
+                <a href="{{ repo.html_url }}" style="--share:{{ (100 * repo.stargazers_count / ranked[0].stargazers_count)|round(2) }}%">
+                  <span>{{ repo.name }}</span>
+                  <strong>{{ icon('star') }}{{ repo.stargazers_count }}</strong>
+                </a>
+              </li>
+            {% endfor %}
+          </ol>
+        </div>
+      {% endif %}
+    </div>
+  {% else %}
+    <p id="github">
+      {{ t('我的教学项目和研究代码都在 GitHub 上。', 'My tutorials and research code are available on GitHub.') }}
+    </p>
+  {% endif %}
+  {% set count = config.featured_projects|length or 4 %}
+  {% for group in [projects[:count], projects[count:]] if group %}
+    <ul class="project-grid" {% if not loop.first %}id="other-projects"{% endif %}>
+      {% for repo in group %}
+        <li>
+          <a class="project" href="{{ repo.html_url }}">
+            <h3>{{ icon('repo') }}<span>{{ repo.name }}</span>{{ icon('up-right') }}</h3>
+            <p>{{ t(repo.description_zh or '', repo.description_en or '') }}</p>
+            <div class="repo-meta">
+              {% if repo.language %}
+                <span><i style="--color:{{ repo.language_color }}"></i>{{ repo.language }}</span>
+              {% endif %}
+              <span>{{ icon("star") }}{{ repo.stargazers_count }}<span class="sr-only"> stars</span></span>
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  {% endfor %}
+  {% if projects|length > count %}
+    <div class="more-projects">
+      {{ toggle("other-projects", "查看其余 " ~ (projects|length - count) ~ " 个项目", "Show " ~ (projects|length - count) ~ " more projects") }}
+    </div>
+  {% endif %}
+</section>
