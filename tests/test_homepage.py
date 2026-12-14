@@ -1,4 +1,4 @@
-"""Exercise the two render paths with the local snapshot and no API calls."""
+"""Check repository links, homepage rendering and snapshot updates offline."""
 
 import json
 import re
@@ -8,7 +8,7 @@ from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from unittest.mock import Mock, patch
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import app as site
 from scripts import update_github_stats as stats
@@ -34,6 +34,34 @@ class PageLinks(HTMLParser):
                 self.targets.add(url.fragment)
             if url.path:
                 self.resources.add(url.path)
+
+
+class RepositoryTests(unittest.TestCase):
+    def test_local_documentation_links_match_filename_case(self):
+        documents = [
+            site.BASE_DIR / "README.md",
+            *(site.BASE_DIR / "assets").glob("*.md"),
+            *site.PUBLIC.rglob("NOTICE.md"),
+        ]
+        for document in documents:
+            text = document.read_text(encoding="utf-8")
+            links = PageLinks(site.render_markdown(text))
+            for link in links.resources:
+                with self.subTest(document=document.name, link=link):
+                    # Windows can open a path whose capitalization fails on Linux.
+                    current = document.parent
+                    for part in Path(unquote(link)).parts:
+                        if part == "..":
+                            current = current.parent
+                        else:
+                            self.assertIn(part, {p.name for p in current.iterdir()})
+                            current /= part
+
+    def test_workflow_uses_current_script_and_snapshot_paths(self):
+        workflow = site.BASE_DIR / ".github/workflows/update-github-stats.yml"
+        commands = workflow.read_text(encoding="utf-8")
+        for path in (Path(stats.__file__).resolve(), stats.SNAPSHOT_PATH):
+            self.assertIn(path.relative_to(site.BASE_DIR).as_posix(), commands)
 
 
 class HomepageTests(unittest.TestCase):

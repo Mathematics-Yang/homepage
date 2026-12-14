@@ -9,8 +9,8 @@ The Latin variable fonts are distributed by Fontsource under the SIL Open Font L
 
 The WOFF2 files in this directory are modified, renamed, page-specific subsets.
 
-- Font Awesome Free 6.4.0 is Copyright Fonticons, Inc. and licensed under the SIL Open Font License 1.1. The complete upstream license is included in `LICENSE-FONT-AWESOME.txt`.
-- Academicons 1.9.5 is by James Walsh and contributors and is licensed under the SIL Open Font License 1.1 (the full OFL text is also reproduced in `LICENSE-FONT-AWESOME.txt`).
+- Font Awesome Free 6.4.0 is Copyright Fonticons, Inc. and licensed under the SIL Open Font License 1.1. See [LICENSE-font-awesome.txt](LICENSE-font-awesome.txt).
+- Academicons 1.9.5 is by James Walsh and contributors and is licensed under the [SIL Open Font License 1.1](LICENSE-font-awesome.txt).
 
 The subsets use new primary font names so that the upstream reserved names are not used by modified versions.
 

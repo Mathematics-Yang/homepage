@@ -12,7 +12,7 @@ import requests
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 CONTENT_DIR = PROJECT_ROOT / "content"
 PROFILE_PATH = CONTENT_DIR / "profile.json"
-SNAPSHOT_PATH = CONTENT_DIR / "github_stats.json"
+SNAPSHOT_PATH = CONTENT_DIR / "github-stats.json"
 
 
 def get_github_token():

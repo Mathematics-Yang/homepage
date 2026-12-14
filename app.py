@@ -1,5 +1,6 @@
 """Render the academic homepage with the same templates in Flask and static exports."""
 
+import argparse
 import hashlib
 import json
 import os
@@ -140,13 +141,13 @@ def render_markdown(markdown_text):
     return MARKDOWN_IMAGE_PATTERN.sub(defer_markdown_image, rendered_html)
 
 
-def get_local_readme(language):
-    filename = "Introduction.zh.md" if language == "zh" else "Introduction.md"
-    return render_markdown((CONTENT_DIR / filename).read_text(encoding="utf-8"))
+def render_introduction(language):
+    path = CONTENT_DIR / f"introduction.{language}.md"
+    return render_markdown(path.read_text(encoding="utf-8"))
 
 
-def get_github_user_info():
-    """Read the tiny local snapshot on each render so a refresh takes effect immediately."""
+def load_github_snapshot():
+    """Read the latest local snapshot, fetching one only if the account is missing."""
     username = config["github_url"].rstrip("/").split("/")[-1]
     snapshot = read_existing_snapshot()
     if snapshot and snapshot.get("username") == username:
@@ -158,7 +159,7 @@ def get_github_user_info():
         return {"username": username, "popular_repos": [], "star_history": []}
 
 
-def display_projects(repositories):
+def prepare_projects(repositories):
     """Apply local copy and featured order without waiting for the next GitHub refresh."""
     projects = []
     for repo in repositories:
@@ -226,7 +227,7 @@ def homepage_context(github_info, *, static=False):
         for family in ("inter", "newsreader")
         for path in (PUBLIC / "fonts").glob(f"{family}.*.woff2")
     ]
-    projects = display_projects(github_info["popular_repos"])
+    projects = prepare_projects(github_info["popular_repos"])
     ranked = sorted(
         (repo for repo in projects if repo["stargazers_count"] > 0),
         key=lambda repo: repo["stargazers_count"],
@@ -256,14 +257,14 @@ def homepage_context(github_info, *, static=False):
             else github_info.get("avatar_url")
         ),
         "render_markdown": render_markdown,
-        "intro_en": get_local_readme("en"),
-        "intro_zh": get_local_readme("zh"),
+        "intro_en": render_introduction("en"),
+        "intro_zh": render_introduction("zh"),
     }
 
 
 def render_homepage(*, static=False):
     return render_template(
-        "index.html", **homepage_context(get_github_user_info(), static=static)
+        "index.html", **homepage_context(load_github_snapshot(), static=static)
     )
 
 
@@ -339,10 +340,18 @@ def generate_static_html(output=None):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "generate_static":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "command",
+        nargs="?",
+        default="run",
+        choices=("run", "build", "generate_static"),
+        metavar="{run,build}",
+        help="Run the local server (default) or build the static site.",
+    )
+    if parser.parse_args().command in {"build", "generate_static"}:
         sys.exit(0 if generate_static_html() else 1)
-    else:
-        debug = os.environ.get("FLASK_DEBUG", "").lower() in {"1", "true", "yes"}
-        host = os.environ.get("HOST", "0.0.0.0")
-        port = int(os.environ.get("PORT", "5000"))
-        app.run(debug=debug, host=host, port=port)
+    debug = os.environ.get("FLASK_DEBUG", "").lower() in {"1", "true", "yes"}
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "5000"))
+    app.run(debug=debug, host=host, port=port)
