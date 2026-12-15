@@ -20,8 +20,19 @@
   <title>{{ name }} · {{ profile.affiliation_en }}</title>
   <meta name="description" content="{{ config.bio }}">
   <meta name="author" content="{{ name }}">
+  {% if canonical_url %}
+  <link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  {% endif %}
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="{{ github_info.username }}">
   <meta property="og:title" content="{{ name }} · {{ profile.affiliation_en }}">
   <meta property="og:description" content="{{ config.bio }}">
+  {% if share_image %}
+  <meta property="og:image" content="{{ share_image }}">
+  <meta property="og:image:alt" content="{{ name }}">
+  <meta name="twitter:card" content="summary">
+  {% endif %}
   {% if avatar_path %}<link rel="icon" href="{{ avatar_path }}">{% endif %}
   <script>
     // A new page always starts in English. Only the theme persists.
@@ -152,7 +163,7 @@
     <section class="chapter" id="experience" aria-labelledby="experience-title">
       {{ heading("experience", "教育与实习", "Experience") }}
       <ol class="timeline">
-        {% for item in (config.education + config.experience)|sort(attribute='period', reverse=true) %}
+        {% for item in (config.education + config.experience)|sort(attribute='start', reverse=true) %}
           <li>
             {% if item.logo %}
               <img src="{{ asset('media/' ~ item.logo ~ '.webp') }}" width="48" height="48" loading="lazy" alt="">
@@ -166,7 +177,7 @@
               <p>{{ t(item.program_zh or item.role_zh, item.program_en or item.role_en) }}</p>
             </div>
             <div class="period">
-              {{ item.period }}{% if item.expected %} {{ t('（预计）', '(expected)') }}{% endif %}
+              {{ month(item.start) }} – {{ month(item.end) if item.end else t('至今', 'Present') }}{% if item.expected %} {{ t('（预计）', '(expected)') }}{% endif %}
             </div>
           </li>
         {% endfor %}
@@ -179,7 +190,7 @@
     <section class="chapter" id="more" aria-labelledby="more-title">
       {% call heading('more', '更多关于我', 'More About Me') %}
         {% if background_path %}
-          <a class="inline-action" href="{{ background_path }}" data-view="wallpaper">{{ icon('picture') }}{{ t('专注背景', 'Wallpaper') }}</a>
+          <a class="inline-action" href="{{ background_path }}" data-view="wallpaper">{{ icon('picture') }}{{ t('个人壁纸', 'Wallpaper') }}</a>
         {% endif %}
       {% endcall %}
       <div class="personal">

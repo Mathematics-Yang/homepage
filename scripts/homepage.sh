@@ -16,7 +16,7 @@ case "${1:-help}" in
         echo "  test          运行测试"
         echo "  build         导出静态站点到 static_build/"
         echo "  update-stats  从 GitHub 刷新 Star 数据和项目列表"
-        echo "发布步骤见 README.md 中的部署说明。"
+        echo "部署说明见 docs/maintenance.md。"
         ;;
     *)
         echo "未知命令 $1，请运行 bash scripts/homepage.sh help 查看用法。" >&2

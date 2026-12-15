@@ -20,14 +20,17 @@ class PageLinks(HTMLParser):
         self.ids = []
         self.targets = set()
         self.resources = set()
+        self.links = set()
         self.feed(markup)
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
-        for key in ("aria-controls", "aria-labelledby"):
+        for key in ("aria-controls", "aria-labelledby", "aria-describedby"):
             self.targets.update(attrs.get(key, "").split())
+        if tag == "a" and attrs.get("href"):
+            self.links.add(attrs["href"])
         url = urlsplit(attrs.get("href") or attrs.get("src") or "")
         if not url.scheme and not url.netloc:
             if url.fragment:
@@ -40,7 +43,7 @@ class RepositoryTests(unittest.TestCase):
     def test_local_documentation_links_match_filename_case(self):
         documents = [
             site.BASE_DIR / "README.md",
-            *(site.BASE_DIR / "assets").glob("*.md"),
+            *(site.BASE_DIR / "docs").rglob("*.md"),
             *site.PUBLIC.rglob("NOTICE.md"),
         ]
         for document in documents:
@@ -81,6 +84,25 @@ class HomepageTests(unittest.TestCase):
         for path in page.resources:
             with self.subTest(path=path), self.client.get(path) as asset:
                 self.assertEqual(asset.status_code, 200)
+        self.network.assert_not_called()
+
+    def test_readme_links_and_sharing_metadata(self):
+        url = site.config["site_url"]
+        readme = (site.BASE_DIR / "README.md").read_text(encoding="utf-8")
+        links = PageLinks(site.render_markdown(readme)).links
+        self.assertIn(url, links)
+        html = self.client.get("/").get_data(as_text=True)
+        ids = set(PageLinks(html).ids)
+        for link in links:
+            if link.startswith(url + "#"):
+                self.assertIn(urlsplit(link).fragment, ids)
+        with site.app.app_context():
+            static = site.render_homepage(static=True)
+        for page in (html, static):
+            self.assertIn(f'<link rel="canonical" href="{url}">', page)
+            self.assertIn(f'<meta property="og:url" content="{url}">', page)
+            self.assertIn(f'property="og:image" content="{url}media/avatar.webp', page)
+            self.assertNotIn("utm_", page)
         self.network.assert_not_called()
 
     def test_english_default_and_separate_academic_name(self):
@@ -184,7 +206,13 @@ class HomepageTests(unittest.TestCase):
             "/github_token.txt",
         ):
             self.assertEqual(self.client.get(path).status_code, 404)
-        self.assertNotIn("github_token", self.client.get("/api/config").get_json())
+
+    def test_config_only_returns_public_profile_fields(self):
+        with patch.dict(site.config, {"private_note": "draft", "github_token": "test"}):
+            public = self.client.get("/api/config").get_json()
+        self.assertEqual(public["site_url"], site.config["site_url"])
+        self.assertEqual(public["name"], site.config["name"])
+        self.assertFalse({"private_note", "github_token", "contact"} & public.keys())
 
     def test_original_image_urls_redirect_to_media(self):
         for name in ("avatar.webp", "background.webp"):

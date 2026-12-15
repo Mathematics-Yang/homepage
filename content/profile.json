@@ -1,11 +1,12 @@
 {
+  "site_url": "https://homepage-mathematics-yang.vercel.app/",
   "github_url": "https://github.com/Mathematics-Yang",
   "dark_mode": "auto",
   "name": "Jianan Yang",
-  "bio": "Applied Statistics at Xi'an Jiaotong University · LLM Agents & Scientific Machine Learning",
+  "bio": "Jianan Yang studies memory in language agents and training methods for physics-informed neural networks at Xi'an Jiaotong University.",
   "theme": {
     "primary_color": "#095e80",
-    "secondary_color": "#128577",
+    "secondary_color": "#0c7668",
     "dark_primary_color": "#82d5f0",
     "dark_secondary_color": "#62d5c2"
   },
@@ -15,11 +16,10 @@
   "contact": {
     "email": "mailto:jiananyang@stu.xjtu.edu.cn",
     "orcid": "https://orcid.org/0009-0005-9919-4945",
-    "cv": "",
     "bilibili": "https://space.bilibili.com/628717280",
     "xiaohongshu": "https://www.xiaohongshu.com/user/profile/5e894c4b0000000001004f65",
-    "google_scholar": "https://scholar.google.com/citations?user=Jh3fyXUAAAAJ&hl=zh-CN&utm_source=github&utm_medium=profile&utm_campaign=homepage",
-    "kaggle": "https://www.kaggle.com/mathematicsyang?utm_source=personal_homepage&utm_medium=referral&utm_campaign=kaggle_profile"
+    "google_scholar": "https://scholar.google.com/citations?user=Jh3fyXUAAAAJ",
+    "kaggle": "https://www.kaggle.com/mathematicsyang"
   },
   "academic_profile": {
     "affiliation_zh": "西安交通大学",
@@ -38,7 +38,8 @@
       "institution_en": "Xi'an Jiaotong University",
       "program_zh": "应用统计 · 硕士",
       "program_en": "Applied Statistics · M.S.",
-      "period": "2026.09 — 2029.07",
+      "start": "2026-09",
+      "end": "2029-07",
       "logo": "xjtu",
       "url": "https://www.xjtu.edu.cn/",
       "expected": true
@@ -48,7 +49,8 @@
       "institution_en": "Xi'an Jiaotong University",
       "program_zh": "统计学 · 本科",
       "program_en": "Statistics · B.S.",
-      "period": "2022.09 — 2026.07",
+      "start": "2022-09",
+      "end": "2026-07",
       "logo": "xjtu",
       "url": "https://www.xjtu.edu.cn/"
     }
@@ -59,7 +61,8 @@
       "organization_en": "MemTensor",
       "role_zh": "大模型部门实习生",
       "role_en": "LLM Division Intern",
-      "period": "2026.03 — 2026.07",
+      "start": "2026-03",
+      "end": "2026-07",
       "logo": "memtensor",
       "url": "https://github.com/MemTensor"
     }
@@ -72,8 +75,8 @@
       "title_zh": "PHASE-Tree：长程角色扮演对话中的角色状态演化建模",
       "title_en": "PHASE-Tree: Modeling Character-State Evolution in Long-Horizon Role-Playing Dialogue",
       "subjects": "cs.CL · cs.AI",
-      "summary_zh": "将角色身份、长期人格、会话状态与当下反应分层建模，让角色能随着故事发展更新局部状态。我们用 LongEvoRoleBench 检验这些变化能否体现在下一句对话里。",
-      "summary_en": "PHASE-Tree separates a character’s identity from traits and states that change at different rates. LongEvoRoleBench tests whether the next reply reflects those changes.",
+      "summary_zh": "PHASE-Tree 保持角色身份稳定，让性格、会话状态和即时反应以不同的速度演变。我们提出 LongEvoRoleBench，检验角色的下一句回复能否反映这些变化。",
+      "summary_en": "PHASE-Tree keeps a character’s identity fixed while personality, conversational state, and immediate reactions evolve at different rates. Our benchmark, LongEvoRoleBench, tests whether the next reply reflects those changes.",
       "id": "phase-tree",
       "date": "2026-08-07",
       "authors": [
@@ -100,8 +103,8 @@
       "title_zh": "从简单到复杂：基于高斯混合模型的课程引导物理信息神经网络",
       "title_en": "From Simple to Complex: Curriculum-Guided Physics-Informed Neural Networks via Gaussian Mixture Models",
       "subjects": "cs.LG · math.NA",
-      "summary_zh": "用高斯混合模型对偏微分方程的残差进行分组，估计不同区域的学习难度。训练时，网络先关注容易拟合的区域，再逐步转向更困难的区域。",
-      "summary_en": "CGMPINN groups differential equation residuals with a Gaussian mixture model. The network learns the easier regions first, then shifts its attention to harder ones.",
+      "summary_zh": "CGMPINN 用高斯混合模型从方程残差中估计各区域的学习难度，引导网络由易到难地训练。在六个基准方程上，该方法的相对 L₂ 误差均低于标准 PINN。",
+      "summary_en": "CGMPINN uses a Gaussian mixture model to estimate local difficulty from equation residuals. Training from easier to harder regions reduced relative L₂ error on all six benchmark equations compared with a standard PINN.",
       "id": "cgmpinn",
       "date": "2026-05-19",
       "authors": [
@@ -118,22 +121,22 @@
       "tutorial_url": "https://github.com/Mathematics-Yang/PINN-from-Scratch"
     }
   ],
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "news": [
     {
       "date": "2026-09",
       "zh": "在[西安交通大学](#experience)开始攻读应用统计硕士学位。",
-      "en": "Started my master’s in Applied Statistics at [Xi’an Jiaotong University](#experience)."
+      "en": "Began my master’s degree in Applied Statistics at [Xi’an Jiaotong University](#experience)."
     },
     {
       "date": "2026-08",
-      "zh": "发布 [PHASE-Tree](#phase-tree) 预印本，研究长程对话中角色状态的演化。",
-      "en": "Released [PHASE-Tree](#phase-tree), our preprint on how characters evolve over long conversations."
+      "zh": "发布 [PHASE-Tree](#phase-tree) 预印本，研究角色状态在长程对话中的演化。",
+      "en": "We released [PHASE-Tree](#phase-tree), a preprint on how characters evolve over long conversations."
     },
     {
       "date": "2026-05",
-      "zh": "发布 [CGMPINN](#cgmpinn) 预印本，探索物理信息神经网络如何由易到难地学习。",
-      "en": "Shared our [CGMPINN](#cgmpinn) preprint on teaching physics-informed networks from easy to hard."
+      "zh": "发布 [CGMPINN](#cgmpinn) 预印本，探索物理信息神经网络的课程学习方法。",
+      "en": "We released [CGMPINN](#cgmpinn), a preprint on curriculum learning for physics-informed neural networks."
     },
     {
       "date": "2026-03",
@@ -148,8 +151,8 @@
     "cs231n-documents-2025"
   ],
   "personal": {
-    "zh": "解完一道题，我总喜欢再找一种解法。有时，写满一页公式才推出来的结果，换个角度画张图就一目了然了。如果你也遇到过这样的题，欢迎写信和我分享。",
-    "en": "I like looking for a second way to solve a problem. I especially like it when a simple sketch makes a whole page of algebra suddenly clear. If you’ve come across a problem like that, I’d love to hear about it."
+    "zh": "解完一道题，我总想再找一种解法。最让我开心的是，推了满满一页的公式，换个角度，画张图就看懂了。如果你也遇到过这样的题，欢迎写信和我分享。",
+    "en": "I like finding a second way to solve a problem, especially when a simple sketch makes a whole page of algebra click. If you have a favorite example, I’d love to see it."
   },
   "toolkit": [
     {

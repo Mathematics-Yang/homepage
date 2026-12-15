@@ -26,5 +26,7 @@ __pycache__/
 logs/
 assets/
 tests/
+docs/
+README.md
 docker-compose.yml
 *.Dockerfile

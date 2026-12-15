@@ -134,6 +134,8 @@ a:hover, button:hover, summary:hover { color: var(--sea); }
   margin-inline: auto;
 }
 h1, h2, h3, strong { color: var(--ink); }
+h2, .paper h3 { text-wrap: balance; }
+.bio p, .updates p, .summary, .project p, .personal p { text-wrap: pretty; }
 h3 { font-size: 17px; line-height: 1.48; font-weight: 670; letter-spacing: -.018em; }
 h3 a { color: inherit; }
 h3 a:hover { color: var(--accent); }
@@ -362,13 +364,18 @@ h1 small { color: var(--muted); font-size: .47em; font-weight: 500; letter-spaci
 .bio { font-size: 16px; line-height: 1.78; }
 .bio p + p { margin-top: 11px; }
 .bio strong { color: var(--accent); font-weight: 650; }
-.bio a { font-weight: 590; text-underline-offset: 3px; }
-.bio a:hover { text-decoration: underline; }
+.bio a, .updates a {
+  font-weight: 590;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: .2em;
+}
+.bio a:hover, .updates a:hover { text-decoration-color: currentColor; }
 .contact-row { gap: 2px 23px; margin-top: 15px; font-size: 14px; }
 .email { gap: 1px; }
 .contact-row a, .location { gap: 7px; }
 .email a { font-weight: 530; }
-.email a:hover, .personal a:hover, .updates a:hover, .resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.email a:hover, .personal a:hover, .resources a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .copy { padding: 8px; color: var(--muted); }
 .location { color: var(--muted); }
 .location, .degree, .availability, .affiliation a, .email a { white-space: nowrap; }
@@ -424,7 +431,7 @@ html[lang="en"] h2 { font: 600 34px/1.15 var(--display); letter-spacing: -.035em
   box-shadow: 0 0 0 4px var(--page);
 }
 .updates:first-of-type li:first-child::after { background: var(--sea); box-shadow: 0 0 0 4px var(--tint); }
-.updates a, .personal a { font-weight: 610; }
+.personal a { font-weight: 610; }
 .paper {
   display: grid;
   grid-template-columns: 226px minmax(0, 1fr);
@@ -445,6 +452,7 @@ html[lang="en"] h2 { font: 600 34px/1.15 var(--display); letter-spacing: -.035em
   cursor: zoom-in;
 }
 .paper-figure:hover { box-shadow: var(--shadow); }
+.paper:target .preprint { background: var(--active); color: var(--active-text); }
 .paper-figure:hover img { transform: scale(1.035); }
 .zoom {
   position: absolute;
@@ -483,6 +491,7 @@ html[lang="en"] h2 { font: 600 34px/1.15 var(--display); letter-spacing: -.035em
 .logo-fallback { display: grid; place-items: center; background: var(--soft); font-size: 22px; }
 .position p { font-size: 14px; margin-top: 2px; }
 .period { font-variant-numeric: tabular-nums; font-size: 14px; color: var(--muted); }
+.period time { white-space: nowrap; }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
 .project-grid + .project-grid { margin-top: 15px; }
 .project {
@@ -830,7 +839,7 @@ footer a { font-size: 13px; color: var(--muted); }
   .timeline li { grid-template-columns: 44px 1fr; gap: 3px 15px; }
   .timeline img, .logo-fallback { grid-row: span 2; width: 44px; height: 44px; }
   .position h3 { font-size: 16px; }
-  .period { grid-column: 2; font-size: 13px; }
+  .period { grid-column: 2; font-size: 13px; text-wrap: pretty; }
   .project-grid { grid-template-columns: 1fr; }
   .project { padding: 16px 18px; gap: 7px; }
   footer.page { padding: 24px 0 36px; margin-top: 22px; }
@@ -839,6 +848,7 @@ footer a { font-size: 13px; color: var(--muted); }
 }
 @media (max-width: 520px) {
   :root { --gutter: 20px; }
+  .masthead-inner { width: calc(100% - 24px); }
   html[lang="en"] .affiliation { flex-direction: column; }
   html[lang="en"] .degree::before { display: none; }
   .contact-row { gap: 0 10px; font-size: 13px; }
@@ -872,6 +882,7 @@ footer a { font-size: 13px; color: var(--muted); }
 @media (max-width: 340px) {
   .masthead-inner { --tap: 32px; width: calc(100% - 16px); }
   .handle { padding-inline: 3px; }
+  .handle i { display: none; }
   #language { gap: 0; }
   .controls button { min-width: 32px; }
 }

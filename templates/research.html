@@ -6,10 +6,10 @@
   {% endcall %}
 
   {% for paper in config.selected_articles %}
-    <article id="{{ paper.id }}" class="paper{% if not paper.figure %} text-only{% endif %}">
+    <article id="{{ paper.id }}" aria-labelledby="{{ paper.id }}-title" class="paper{% if not paper.figure %} text-only{% endif %}">
       {% if paper.figure %}
         <a class="paper-figure" href="{{ asset('media/' ~ paper.figure ~ '.webp') }}" data-view="paper"
-           {{ label("放大研究配图", "Enlarge research figure") }}>
+           aria-describedby="{{ paper.id }}-title" {{ label("放大研究配图", "Enlarge research figure") }}>
           <img src="{{ asset('media/' ~ paper.figure ~ '-preview.webp') }}" alt="{{ paper.figure_en }}"
                data-alt-en="{{ paper.figure_en }}" data-alt-zh="{{ paper.figure_zh }}"
                width="680" height="382" decoding="async" loading="lazy">
@@ -21,7 +21,7 @@
           <span class="preprint">arXiv {{ t('预印本', 'preprint') }}</span>
           {{ month(paper.date) }}
         </div>
-        <h3><a href="{{ paper.url }}">{{ t(paper.title_zh, paper.title_en) }}</a></h3>
+        <h3 id="{{ paper.id }}-title"><a href="{{ paper.url }}">{{ t(paper.title_zh, paper.title_en) }}</a></h3>
         <p class="authors" lang="en">
           {%- for author in paper.authors -%}
             {%- if author == name -%}<strong>{{ author }}</strong>{% else %}{{ author }}{% endif -%}
@@ -34,7 +34,8 @@
           {% if paper.code_url %}<a href="{{ paper.code_url }}"><i class="fa-brands fa-github" aria-hidden="true"></i>{{ t('代码', 'Code') }}</a>{% endif %}
           {% if paper.dataset_url %}<a href="{{ paper.dataset_url }}">{{ icon('data') }}{{ t('数据集', 'Dataset') }}</a>{% endif %}
           {% if paper.tutorial_url %}<a href="{{ paper.tutorial_url }}">{{ icon('book') }}{{ t('PINN 入门', 'PINN tutorial') }}</a>{% endif %}
-          <button class="js-only" type="button" data-copy="bibtex" aria-controls="cite-{{ paper.id }}" {{ label('复制 BibTeX 引用', 'Copy BibTeX citation') }}>{{ icon('copy') }}BibTeX</button>
+          <button class="js-only" type="button" data-copy="bibtex" aria-controls="cite-{{ paper.id }}"
+                  aria-describedby="{{ paper.id }}-title" {{ label('复制 BibTeX 引用', 'Copy BibTeX citation') }}>{{ icon('copy') }}BibTeX</button>
         </div>
         <pre id="cite-{{ paper.id }}" hidden>{{ arxiv_citation(paper) }}</pre>
       </div>

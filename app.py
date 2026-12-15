@@ -10,6 +10,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urljoin
 
 import markdown
 from flask import (
@@ -220,6 +221,12 @@ def homepage_context(github_info, *, static=False):
     def asset(filename):
         return f"{prefix}{filename}?v={ASSET_VERSION}"
 
+    site_url = config.get("site_url", "").rstrip("/")
+    avatar = (
+        asset("media/avatar.webp")
+        if (PUBLIC / "media/avatar.webp").is_file()
+        else github_info.get("avatar_url")
+    )
     wallpaper = config.get("background", {}).get("image")
     # Preloads must use exactly the same hashed URLs as the stylesheet.
     fonts = [
@@ -251,10 +258,10 @@ def homepage_context(github_info, *, static=False):
         "background_path": (
             asset(wallpaper) if wallpaper and (PUBLIC / wallpaper).is_file() else None
         ),
-        "avatar_path": (
-            asset("media/avatar.webp")
-            if (PUBLIC / "media/avatar.webp").is_file()
-            else github_info.get("avatar_url")
+        "avatar_path": avatar,
+        "canonical_url": f"{site_url}/" if site_url else None,
+        "share_image": (
+            urljoin(f"{site_url}/", avatar.lstrip("/")) if site_url and avatar else None
         ),
         "render_markdown": render_markdown,
         "intro_en": render_introduction("en"),
@@ -275,9 +282,9 @@ def index():
 
 @app.route("/api/config")
 def get_config():
-    return jsonify(
-        {key: value for key, value in config.items() if key != "github_token"}
-    )
+    """Only publish the site identity and description through this endpoint."""
+    public_fields = ("site_url", "github_url", "name", "name_zh", "bio", "updated")
+    return jsonify({key: config[key] for key in public_fields if key in config})
 
 
 @app.route("/<path:filename>")
