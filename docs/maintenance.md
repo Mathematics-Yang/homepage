@@ -70,7 +70,7 @@ python3 -m venv .venv
 
 ## 部署
 
-- **Vercel** 使用 [api/index.py](../api/index.py) 和 [vercel.json](../vercel.json)。首页可在 CDN 缓存一小时，带版本号的资源和带哈希的字体支持长期缓存。
+- **Vercel** 使用 [api/index.py](../api/index.py) 和 [vercel.json](../vercel.json)。`includeFiles` 让 Python 函数也能读取 `public/`，用于定位头像和壁纸、预加载字体并计算资源版本。首页可在 CDN 缓存一小时。
 - **静态托管**可使用 GitHub Pages 等服务。运行 `python app.py build`，发布 `static_build/` 下的完整内容。资源使用相对路径，支持部署在子目录。
 - **Docker** 使用 [Dockerfile](../Dockerfile)。在仓库根目录运行 `docker build -t personal-homepage .`，再执行 `docker run --rm -p 5000:5000 personal-homepage`。
 
